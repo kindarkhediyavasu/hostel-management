@@ -3,6 +3,7 @@ import style from "./Students.module.css";
 import { StudentsData } from "../store/StudentsContext";
 function Students(){
     const {students,dispatch} = useContext(StudentsData);
+   
     const [isFormOpen,setIsFormOpen] = useState(false);
 
     const [name,setName]  = useState("");
@@ -110,6 +111,17 @@ function Students(){
         setPhone(studentObj.phone);
         setRoom(studentObj.room);
     }
+
+    const [searchValue,setSearchValue] = useState("");
+    const filterStudetns = students.filter((student) => {
+        return (
+            student.name.toLowerCase().includes(searchValue)||
+            student.email.toLowerCase().includes(searchValue)||
+            student.room.toString().includes(searchValue)
+        )
+    });
+
+
      return <section className={style.students_container}>
         <div className={style.student_header}>
             <div>
@@ -117,6 +129,10 @@ function Students(){
                 <p>manage hostel students</p>
             </div>
             <button onClick={() => setIsFormOpen(true)}>+ add student</button>
+        </div>
+
+        <div className={style.seach_box}>
+            <input type="text" placeholder="Seach by Name, Email, and Room" onChange={(e) => setSearchValue(e.target.value.toLowerCase())}/>
         </div>
 
         {isFormOpen && 
@@ -169,7 +185,7 @@ function Students(){
                 </tr>
             </thead>
             <tbody>
-                {students.map((student) => {
+                {filterStudetns.map((student) => {
                    return  <tr key={student.id}>
                         <td>{student.id}</td>
                         <td>{student.name}</td>

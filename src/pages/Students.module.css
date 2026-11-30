@@ -109,6 +109,22 @@
     text-transform:capitalize;
 }
 
+.seach_box{
+    margin-top:20px;
+    width:300px;
+    border:1px solid var(--border-color);
+    border-radius:10px;
+}
+.seach_box input{
+    width:100%;
+    background:transparent;
+    border:none;
+    outline:none;
+    line-height:2;
+    font-size:14px;
+    padding-left:20px;
+}
+
 @media(max-width:600px){
    .student_form{
     grid-template-columns:1fr;

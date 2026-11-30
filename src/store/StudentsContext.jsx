@@ -1,25 +1,5 @@
 import { createContext, useReducer } from "react";
 export const StudentsData = createContext();
-function reducer(state,action){
-    if(action.type === "DELETE_STUDENT"){
-       return state.filter((student) => {
-        return student.id !== action.studentId;
-       });
-    }else if(action.type === "ADD_NEW_STUDENT"){
-        return [...state,action.payload];
-    }else if (action.type === "EDIT_STUDENT"){
-        return  state.map((student) => {
-            return student.id === action.payload.id ? action.payload : student;
-        });
-    }
-}
-function StudentsContext({children}){
-    const [students,dispatch] = useReducer(reducer,students_obj)
-    return <StudentsData.Provider value={{students,dispatch}}>
-    {children}
-    </StudentsData.Provider>
-}
-export default StudentsContext;
 const students_obj = [
     {
         id:101,
@@ -43,3 +23,25 @@ const students_obj = [
         room:202
     }
 ]
+
+function reducer(state,action){
+    if(action.type === "DELETE_STUDENT"){
+       return state.filter((student) => {
+        return student.id !== action.studentId;
+       });
+    }else if(action.type === "ADD_NEW_STUDENT"){
+        return [...state,action.payload];
+    }else if (action.type === "EDIT_STUDENT"){
+        return  state.map((student) => {
+            return student.id === action.payload.id ? action.payload : student;
+        });
+    }
+    // return state;
+}
+function StudentsContext({children}){
+    const [students,dispatch] = useReducer(reducer,students_obj)
+    return <StudentsData.Provider value={{students,dispatch}}>
+    {children}
+    </StudentsData.Provider>
+}
+export default StudentsContext;
