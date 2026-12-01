@@ -1,4 +1,264 @@
+import { useState,useContext, useRef } from "react";
+import style from "./Rooms.module.css";
+import { roomsData } from "../store/RoomContext";
 function Rooms(){
-    return <h1>welcome Rooms page</h1>
+    const {rooms,dispatch} = useContext(roomsData);
+   
+    const [isFormOpen,setIsFormOpen] = useState(false);
+
+    const [roomId,setRoomId] = useState("");
+    const [roomNo,setRoomNo]  = useState("");
+    const [floor,setFloor]  = useState("");
+    const [capacity,setCapacity]  = useState("");
+    const [occupied,setOccupied]  = useState("");
+    const [rent,setRent] = useState("");
+    const [status,setStatus] = useState("available");
+
+    const inputRoomNoErrorRef = useRef(null);
+    const inputFloorErrorRef = useRef(null);
+    const inputCapacityErrorRef = useRef(null);
+    const inputOccupiedErrorRef = useRef(null);
+    const inputRentErrorRef = useRef(null);
+    const inputStatusErrorRef = useRef(null);
+
+    const validateForm = () => {
+        let isDone = true;
+         // rooNo field validation
+             const pattern = /^[0-9]+$/;
+             if(!roomNo){
+                inputRoomNoErrorRef.current.innerText ="this field must be required";
+                 isDone = false;
+              }else if(!pattern.test(roomNo)){
+                inputRoomNoErrorRef.current.innerText ="this field can cantains only digits"; 
+                isDone = false;
+              }else if(Number(roomNo) <= 0){
+                inputRoomNoErrorRef.current.innerText ="please, Enter valid room number"; 
+                isDone = false;
+              }else{
+                 inputRoomNoErrorRef.current.innerText =""; 
+              }
+        // floor field validation
+             if(!floor){
+                inputFloorErrorRef.current.innerText ="this field must be required";
+                 isDone = false;
+              }else if(!pattern.test(floor)){
+                inputFloorErrorRef.current.innerText ="this field can cantains only digits"; 
+                isDone = false;
+              }else if(Number(floor) <= 0){
+                inputFloorErrorRef.current.innerText ="please, Enter valid floor number in thsi field "; 
+                isDone = false;
+              }else{
+                 inputFloorErrorRef.current.innerText =""; 
+              }
+              // capacity field validation
+             if(!capacity){
+                inputCapacityErrorRef.current.innerText ="this field must be required";
+                 isDone = false;
+              }else if(!pattern.test(capacity)){
+                inputCapacityErrorRef.current.innerText ="this field can cantains only digits"; 
+                isDone = false;
+              }else if(Number(capacity) <= 0){
+                inputCapacityErrorRef.current.innerText ="please, Enter valid capacity number in this field "; 
+                isDone = false;
+              }else{
+                 inputCapacityErrorRef.current.innerText =""; 
+              }
+
+              //Occupied field validation
+              if(!occupied){
+                inputOccupiedErrorRef.current.innerText ="this field must be required";
+                 isDone = false;
+              }else if(!pattern.test(occupied)){
+                inputOccupiedErrorRef.current.innerText ="this field can cantains only digits"; 
+                isDone = false;
+              }else if(Number(occupied) <= 0 || Number(occupied) > capacity){
+                inputOccupiedErrorRef.current.innerText ="please, Enter valid occupied seats "; 
+                isDone = false;
+              }else{
+                 inputOccupiedErrorRef.current.innerText =""; 
+              }
+
+              //rent field validation
+               const rentPattern = /^[0-9]{4,5}$/
+               if(!rent){
+                inputRentErrorRef.current.innerText ="this field must be required";
+                 isDone = false;
+              }else if(!rentPattern.test(rent)){
+                inputRentErrorRef.current.innerText ="please, Enter valid rent amount"; 
+                isDone = false;
+              }else{
+                 inputRentErrorRef.current.innerText =""; 
+              }
+              
+              // status field validation
+               if(!status){
+                inputStatusErrorRef.current.innerText ="this field must be required";
+                 isDone = false;
+              }else if(status !== "available" && status !== "occupied"){
+                inputStatusErrorRef.current.innerText ="please, Enter select valid status"; 
+                isDone = false;
+              }else{
+                 inputStatusErrorRef.current.innerText =""; 
+              }
+            return isDone;
+    }
+
+    const handleRoomFormSubmit = (e) => {
+        e.preventDefault();
+         const isValidate = validateForm();
+
+        if(!isValidate){
+            return;
+        }
+        if(roomId){
+            const editRoom = {
+            id:roomId,
+            roomNo:Number(roomNo),
+            floor:Number(floor),
+            capacity:Number(capacity),
+            occupied:Number(occupied),
+            rent:Number(rent),
+            status:status
+          }
+         dispatch({type:"EDIT_ROOM",payload:editRoom});
+        }else{
+            const newRoom = {
+            id:Date.now(),
+            roomNo:Number(roomNo),
+            floor:Number(floor),
+            capacity:Number(capacity),
+            occupied:Number(occupied),
+            rent:Number(rent),
+            status:status
+          }
+            dispatch({type:"ADD_NEW_ROOM",payload:newRoom});
+        }
+        setIsFormOpen(false);
+        setRoomNo("");
+        setFloor("");
+        setCapacity("");
+        setOccupied("");
+        setRent("");
+        setStatus("available");
+        
+    } 
+
+    function handleEditRoom(e,id){
+        const [roomObj] = rooms.filter((room) => room.id === id);
+        setIsFormOpen(true);
+        setRoomId(roomObj.id);
+        setRoomNo(roomObj.roomNo);
+        setFloor(roomObj.floor);
+        setCapacity(roomObj.capacity);
+        setOccupied(roomObj.occupied);
+        setRent(roomObj.rent);
+    }
+
+    const [searchValue,setSearchValue] = useState("");
+   const filterRooms = rooms.filter((room) => {
+        return (
+            room.roomNo.toString().includes(searchValue)||
+            room.floor.toString().includes(searchValue)||
+            room.rent.toString().includes(searchValue)
+        )
+    });
+
+
+     return <section className={style.rooms_container}>
+        <div className={style.rooms_header}>
+            <div>
+                <h2>Rooms</h2>
+                <p>manage hostel rooms</p>
+            </div>
+            <button onClick={() => setIsFormOpen(true)}>+ add Room</button>
+        </div>
+
+        <div className={style.seach_box}>
+            <input type="text" placeholder="Seach by room no, floor, or rent" onChange={(e) => setSearchValue(e.target.value)}/>
+        </div>
+
+        {isFormOpen && 
+        <div className={style.room_form_container}>
+            <h3 className={style.room_form_heading}>Add new room</h3>
+            <form action="" className={style.room_form} onSubmit={handleRoomFormSubmit}>
+                        <div className={style.room_form_box_wrapper}>
+                            <div className={style.room_form_inputbox}>
+                                <input type="text" name="roomNo" placeholder="Enter room number" value={roomNo} onChange={(e) => setRoomNo(e.target.value)}/>
+                            </div>
+                            <p ref={inputRoomNoErrorRef}></p>
+                    </div>
+                    <div className={style.room_form_box_wrapper}>
+                        <div className={style.room_form_inputbox}>
+                            <input type="text" name="floor" placeholder="Enter floor" value={floor} onChange={(e) => setFloor(e.target.value)}/>
+                        </div>
+                        <p ref={inputFloorErrorRef}></p>
+                    </div>
+                     <div className={style.room_form_box_wrapper}>
+                        <div className={style.room_form_inputbox}>
+                            <input type="capacity" name="capacity" placeholder="Enter student capaciy" value={capacity} onChange={(e) => setCapacity(e.target.value)} />
+                        </div>
+                        <p ref={inputCapacityErrorRef}></p>
+                    </div>
+                     <div className={style.room_form_box_wrapper}>
+                        <div className={style.room_form_inputbox}>
+                            <input type="text" name="occupied" placeholder="Enter No.of occupied seats" value={occupied} onChange={(e) => setOccupied(e.target.value)}/>
+                        </div>
+                        <p ref={inputOccupiedErrorRef}></p>
+                    </div>
+                    <div className={style.room_form_box_wrapper}>
+                        <div className={style.room_form_inputbox}>
+                            <input type="text" name="rent" placeholder="Enter rent" value={rent} onChange={(e) => setRent(e.target.value)}/>
+                        </div>
+                        <p ref={inputRentErrorRef}></p>
+                    </div>
+                    <div className={style.room_form_box_wrapper}>
+                        <select onChange={(e) =>setStatus(e.target.value)} value={status}>
+                            <option value="available">available</option>
+                            <option value="occupied">occupied</option>
+                        </select>
+                        <p ref={inputStatusErrorRef}></p>
+                    </div>
+                    
+                    <div className={style.form_actions}>
+                             <button type="submit">save</button>
+                             <button type="button" onClick={() => setIsFormOpen(false)}>cancle</button>
+                    </div>
+                   
+            </form>
+        </div> }
+
+        <div className={style.room_table_container}>
+            <table className={style.room_table}>
+            <thead>
+                <tr>
+                    <th>room no.</th>
+                    <th>floor</th>
+                    <th>capacity</th>
+                    <th>occupied</th>
+                    <th>rent</th>
+                    <th>status</th>
+                    <th>actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {filterRooms.map((room) => {
+                   return  <tr key={room.id}>
+                        <td>{room.roomNo}</td>
+                        <td>{room.floor}</td>
+                        <td>{room.capacity}</td>
+                        <td>{room.occupied}/{room.capacity}</td>
+                        <td>₹{room.rent}</td>
+                        <td>{room.status}</td>
+                        <td>
+                        <button className={style.room_edit_button} onClick={(e) => handleEditRoom(e,room.id)}>edit</button>
+                        <button className={style.room_delete_button} onClick={() => dispatch({type:"DELETE_ROOM",roomId:room.id})}>delete</button>
+                        </td>
+                    </tr>
+                })} 
+                
+            </tbody>
+            </table>
+        </div>  
+    </section>
 }
 export default Rooms;

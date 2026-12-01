@@ -1,0 +1,140 @@
+.rooms_container{
+    min-height:100vh;
+    background-color:var(--body-bg);
+    padding:10px 20px;
+}
+.rooms_header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+.rooms_header button{
+    text-transform:capitalize;
+    border:none;
+    cursor: pointer;
+    font-size:16px;
+    font-weight:600;
+}
+.room_table_container{
+    margin-top:30px;
+    overflow-x: auto;
+    background-color: var(--card-bg);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+}
+.room_table{
+    border-collapse:collapse;
+    width:100%;
+    min-width:800px;
+}
+.room_table th,.room_table td{
+    border-bottom:1px solid var(--border-color);
+    padding:16px;
+    text-align:left;
+}
+.room_table th{
+    text-transform:capitalize;
+    background-color: var(--body-bg);
+    color: var(--text-secondary);
+  font-size: 14px;
+}
+.room_table td{
+      color: var(--text-primary);
+}
+.room_table button{
+    padding:5px 10px;
+    color:#fff;
+    border:none;
+    border-radius:2px;
+    margin-inline:5px;
+    cursor:pointer;
+    font-size:14px;
+    text-transform:capitalize;
+}
+.room_edit_button{
+    background-color:rgb(22, 100, 22);
+}
+.room_delete_button{
+    background-color:rgb(100, 22, 22);
+}
+.room_table button:hover{
+    opacity:0.7;
+}
+
+.room_form_container{
+   margin-top:20px;
+}
+.room_form_heading{
+    font-size:25px;
+    color:var(--primary-light);
+    padding-block:20px;
+}
+.room_form{
+    display:grid;
+    grid-template-columns:repeat(2,0.4fr);
+    gap:20px;
+}
+.room_form_box_wrapper p{
+    color:#ff0000;
+    font-size:14px;
+    padding:5px 0px 0px 5px;
+}
+.room_form_box_wrapper p::first-letter{
+    text-transform:capitalize;
+}
+
+.room_form_inputbox{
+    border:1px solid var(--text-secondary);
+    background-color:var(--card-bg);
+    border-radius:5px;
+}
+.room_form_inputbox input,.room_form_box_wrapper select{
+    width:100%;
+    background:transparent;
+    border:none;
+    outline:none;
+    line-height:2;
+    padding-left:10px;
+}
+.room_form_box_wrapper select{
+     border:1px solid var(--text-secondary);
+    background-color:var(--card-bg);
+    border-radius:5px;
+    height:30px;
+    /* border:2px solid red; */
+}
+.form_actions{
+   display:flex;
+   gap:30px;
+}
+.form_actions button{
+    padding:5px 10px;
+    text-transform:capitalize;
+    font-weight:600;
+    color:var(--text-primary);
+    border:none;
+    cursor:pointer;
+}
+
+
+.seach_box{
+    margin-top:20px;
+    width:300px;
+    border:1px solid var(--border-color);
+    border-radius:10px;
+}
+.seach_box input{
+    width:100%;
+    background:transparent;
+    border:none;
+    outline:none;
+    line-height:2;
+    font-size:14px;
+    padding-left:20px;
+}
+
+@media(max-width:600px){
+   .student_form{
+    grid-template-columns:1fr;
+   }
+}
