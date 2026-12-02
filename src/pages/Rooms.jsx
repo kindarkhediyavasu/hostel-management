@@ -35,7 +35,20 @@ function Rooms(){
                 inputRoomNoErrorRef.current.innerText ="please, Enter valid room number"; 
                 isDone = false;
               }else{
-                 inputRoomNoErrorRef.current.innerText =""; 
+                    let isRoomNumberExist = false;
+                    rooms.forEach((room) => {
+                        if(Number(roomNo) === room.roomNo){
+                            isRoomNumberExist = true;
+                            return;
+                        
+                        }
+                    });
+                   if(isRoomNumberExist && !roomId){
+                       inputRoomNoErrorRef.current.innerText ="this room number is already exist!"; 
+                       isDone = false;
+                   }else{
+                    inputRoomNoErrorRef.current.innerText =""; 
+                   }
               }
         // floor field validation
              if(!floor){
@@ -44,8 +57,8 @@ function Rooms(){
               }else if(!pattern.test(floor)){
                 inputFloorErrorRef.current.innerText ="this field can cantains only digits"; 
                 isDone = false;
-              }else if(Number(floor) <= 0){
-                inputFloorErrorRef.current.innerText ="please, Enter valid floor number in thsi field "; 
+              }else if(Number(floor) <= 0 || Number(floor) > 5){
+                inputFloorErrorRef.current.innerText ="please, Enter valid floor number!"; 
                 isDone = false;
               }else{
                  inputFloorErrorRef.current.innerText =""; 
@@ -57,8 +70,8 @@ function Rooms(){
               }else if(!pattern.test(capacity)){
                 inputCapacityErrorRef.current.innerText ="this field can cantains only digits"; 
                 isDone = false;
-              }else if(Number(capacity) <= 0){
-                inputCapacityErrorRef.current.innerText ="please, Enter valid capacity number in this field "; 
+              }else if(Number(capacity) <= 0 || Number(capacity) > 7){
+                inputCapacityErrorRef.current.innerText ="please, Enter valid capacity!"; 
                 isDone = false;
               }else{
                  inputCapacityErrorRef.current.innerText =""; 
@@ -71,7 +84,7 @@ function Rooms(){
               }else if(!pattern.test(occupied)){
                 inputOccupiedErrorRef.current.innerText ="this field can cantains only digits"; 
                 isDone = false;
-              }else if(Number(occupied) <= 0 || Number(occupied) > capacity){
+              }else if(Number(occupied) > capacity){
                 inputOccupiedErrorRef.current.innerText ="please, Enter valid occupied seats "; 
                 isDone = false;
               }else{
@@ -94,8 +107,8 @@ function Rooms(){
                if(!status){
                 inputStatusErrorRef.current.innerText ="this field must be required";
                  isDone = false;
-              }else if(status !== "available" && status !== "occupied"){
-                inputStatusErrorRef.current.innerText ="please, Enter select valid status"; 
+              }else if(status !== "available" && status !== "occupied" && status !== "maintenance"){
+                inputStatusErrorRef.current.innerText ="please, select valid status"; 
                 isDone = false;
               }else{
                  inputStatusErrorRef.current.innerText =""; 
@@ -120,6 +133,7 @@ function Rooms(){
             rent:Number(rent),
             status:status
           }
+          setRoomId("");
          dispatch({type:"EDIT_ROOM",payload:editRoom});
         }else{
             const newRoom = {
@@ -140,7 +154,8 @@ function Rooms(){
         setOccupied("");
         setRent("");
         setStatus("available");
-        
+        setSearchValue("");
+        setFilterByFloor("ALL");
     } 
 
     function handleEditRoom(e,id){
@@ -155,13 +170,20 @@ function Rooms(){
     }
 
     const [searchValue,setSearchValue] = useState("");
-   const filterRooms = rooms.filter((room) => {
+    let filterRooms = rooms.filter((room) => {
         return (
             room.roomNo.toString().includes(searchValue)||
-            room.floor.toString().includes(searchValue)||
             room.rent.toString().includes(searchValue)
         )
     });
+    const [filterByFloor,setFilterByFloor] = useState("ALL");
+       if(filterByFloor !== "ALL"){
+        filterRooms = rooms.filter((room) => {
+        return room.floor.toString() === filterByFloor;
+       });
+    }
+    console.log("filter room is ",filterRooms,"floor filter ",filterByFloor);
+    
 
 
      return <section className={style.rooms_container}>
@@ -173,10 +195,19 @@ function Rooms(){
             <button onClick={() => setIsFormOpen(true)}>+ add Room</button>
         </div>
 
+    <div className={style.seach_fillter_wrapper}>
         <div className={style.seach_box}>
-            <input type="text" placeholder="Seach by room no, floor, or rent" onChange={(e) => setSearchValue(e.target.value)}/>
+            <input type="text" placeholder="Seach by room no, or rent" onChange={(e) => setSearchValue(e.target.value)}/>
         </div>
-
+        <select name="floorFilter" onChange={(e) => setFilterByFloor(e.target.value)} className={style.filter_floors}>
+            <option value="ALL">-- All Floors --</option>
+            <option value="1">floor 1</option>
+            <option value="2">floor 2</option>
+            <option value="3">floor 3</option>
+            <option value="4">floor 4</option>
+            <option value="5">floor 5</option>
+        </select>
+</div>
         {isFormOpen && 
         <div className={style.room_form_container}>
             <h3 className={style.room_form_heading}>Add new room</h3>
@@ -215,6 +246,7 @@ function Rooms(){
                         <select onChange={(e) =>setStatus(e.target.value)} value={status}>
                             <option value="available">available</option>
                             <option value="occupied">occupied</option>
+                            <option value="maintenance">maintenance</option>
                         </select>
                         <p ref={inputStatusErrorRef}></p>
                     </div>
