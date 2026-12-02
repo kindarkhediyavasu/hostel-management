@@ -17,6 +17,16 @@ function Students(){
     const inputPhoneErrorRef = useRef(null);
     const inputRoomErrorRef = useRef(null);
 
+const setDefaultSettings = () => {
+        setIsFormOpen(false);
+        setIsEdit(false);
+        setStudentId("");
+        setName("");
+        setEmail("");
+        setPhone("");
+        setRoom("");
+    }
+
     const validateForm = () => {
         let isDone = true;
          // student name validation
@@ -73,7 +83,7 @@ function Students(){
         if(!isValidate){
             return;
         }
-        if(studentId){
+        if(isEdit){
             const editStudent = {
             id:studentId,
             name:name,
@@ -92,16 +102,11 @@ function Students(){
           }
              dispatch({type:"ADD_NEW_STUDENT",payload:newStudent});
         }
-        setIsFormOpen(false);
-        setStudentId("");
-        setName("");
-        setEmail("");
-        setPhone("");
-        setRoom("");
-        
+        setDefaultSettings();
 
     } 
 
+    const [isEdit,setIsEdit] = useState(false);
     function handleEditStudent(e,id){
         const [studentObj] = students.filter((student) => student.id === id);
         setIsFormOpen(true);
@@ -110,6 +115,7 @@ function Students(){
         setEmail(studentObj.email);
         setPhone(studentObj.phone);
         setRoom(studentObj.room);
+        setIsEdit(true);
     }
 
     const [searchValue,setSearchValue] = useState("");
@@ -121,14 +127,16 @@ function Students(){
         )
     });
 
+    
 
      return <section className={style.students_container}>
         <div className={style.student_header}>
             <div>
+              
                 <h2>Students</h2>
                 <p>manage hostel students</p>
             </div>
-            <button onClick={() => setIsFormOpen(true)}>+ add student</button>
+            <button onClick={() => {setIsFormOpen(true)}} disabled={isEdit && true}>+ add student</button>
         </div>
 
         <div className={style.seach_box}>
@@ -137,7 +145,7 @@ function Students(){
 
         {isFormOpen && 
         <div className={style.student_form_container}>
-            <h3 className={style.student_form_heading}>Add new student</h3>
+            <h3 className={style.student_form_heading}>{isEdit?"Edit Student":"Add New Student"}</h3>
             <form action="" className={style.student_form} onSubmit={handleStudenFormSubmit}>
                         <input type="hidden" name="student_id" placeholder="Enter student room id" />
                         <div className={style.student_form_box_wrapper}>
@@ -166,7 +174,7 @@ function Students(){
                     </div>
                     <div className={style.form_actions}>
                              <button type="submit">save</button>
-                             <button type="button" onClick={() => setIsFormOpen(false)}>cancle</button>
+                             <button type="button" onClick={setDefaultSettings}>cancle</button>
                     </div>
                    
             </form>

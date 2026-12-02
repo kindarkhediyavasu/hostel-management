@@ -5,6 +5,7 @@ function Rooms(){
     const {rooms,dispatch} = useContext(roomsData);
    
     const [isFormOpen,setIsFormOpen] = useState(false);
+    const [isEdit,setIsEdit] = useState(false);
 
     const [roomId,setRoomId] = useState("");
     const [roomNo,setRoomNo]  = useState("");
@@ -20,7 +21,18 @@ function Rooms(){
     const inputOccupiedErrorRef = useRef(null);
     const inputRentErrorRef = useRef(null);
     const inputStatusErrorRef = useRef(null);
-
+    const setDefalutSettings = () => {
+        setIsFormOpen(false);
+        setRoomNo("");
+        setFloor("");
+        setCapacity("");
+        setOccupied("");
+        setRent("");
+        setStatus("available");
+        setSearchValue("");
+        setFilterByFloor("ALL");
+        setIsEdit(false);
+    }
     const validateForm = () => {
         let isDone = true;
          // rooNo field validation
@@ -123,7 +135,7 @@ function Rooms(){
         if(!isValidate){
             return;
         }
-        if(roomId){
+        if(isEdit){
             const editRoom = {
             id:roomId,
             roomNo:Number(roomNo),
@@ -147,15 +159,8 @@ function Rooms(){
           }
             dispatch({type:"ADD_NEW_ROOM",payload:newRoom});
         }
-        setIsFormOpen(false);
-        setRoomNo("");
-        setFloor("");
-        setCapacity("");
-        setOccupied("");
-        setRent("");
-        setStatus("available");
-        setSearchValue("");
-        setFilterByFloor("ALL");
+        setDefalutSettings();
+       
     } 
 
     function handleEditRoom(e,id){
@@ -167,6 +172,7 @@ function Rooms(){
         setCapacity(roomObj.capacity);
         setOccupied(roomObj.occupied);
         setRent(roomObj.rent);
+        setIsEdit(true);
     }
 
     const [searchValue,setSearchValue] = useState("");
@@ -182,7 +188,6 @@ function Rooms(){
         return room.floor.toString() === filterByFloor;
        });
     }
-    console.log("filter room is ",filterRooms,"floor filter ",filterByFloor);
     
 
 
@@ -192,7 +197,7 @@ function Rooms(){
                 <h2>Rooms</h2>
                 <p>manage hostel rooms</p>
             </div>
-            <button onClick={() => setIsFormOpen(true)}>+ add Room</button>
+            <button onClick={() => setIsFormOpen(true)} disabled={isEdit && true}>+ add Room</button>
         </div>
 
     <div className={style.seach_fillter_wrapper}>
@@ -200,7 +205,7 @@ function Rooms(){
             <input type="text" placeholder="Seach by room no, or rent" onChange={(e) => setSearchValue(e.target.value)}/>
         </div>
         <select name="floorFilter" onChange={(e) => setFilterByFloor(e.target.value)} className={style.filter_floors}>
-            <option value="ALL">-- All Floors --</option>
+            <option value="ALL" select>-- All Floors --</option>
             <option value="1">floor 1</option>
             <option value="2">floor 2</option>
             <option value="3">floor 3</option>
@@ -210,7 +215,7 @@ function Rooms(){
 </div>
         {isFormOpen && 
         <div className={style.room_form_container}>
-            <h3 className={style.room_form_heading}>Add new room</h3>
+            <h3 className={style.room_form_heading}>{isEdit?"Edit Room":"Add New Room"}</h3>
             <form action="" className={style.room_form} onSubmit={handleRoomFormSubmit}>
                         <div className={style.room_form_box_wrapper}>
                             <div className={style.room_form_inputbox}>
@@ -253,7 +258,7 @@ function Rooms(){
                     
                     <div className={style.form_actions}>
                              <button type="submit">save</button>
-                             <button type="button" onClick={() => setIsFormOpen(false)}>cancle</button>
+                             <button type="button" onClick={setDefalutSettings}>cancle</button>
                     </div>
                    
             </form>
