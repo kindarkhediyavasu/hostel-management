@@ -174,7 +174,14 @@ function Rooms(){
         setRent(roomObj.rent);
         setIsEdit(true);
     }
-
+    const handleDelete = (e,id) => {
+        const isDelete = confirm("are you sure to delete?");
+        if(isDelete){
+           dispatch({type:"DELETE_ROOM",roomId:id});
+        }else{
+            return;
+        } 
+    }
     const [searchValue,setSearchValue] = useState("");
     let filterRooms = rooms.filter((room) => {
         return (
@@ -194,7 +201,7 @@ function Rooms(){
      return <section className="container">
         <div className="heading">
             <div>
-                <h2>Rooms</h2>
+                <h2>Room Management</h2>
                 <p>manage hostel rooms</p>
             </div>
             <button onClick={() => setIsFormOpen(true)} disabled={isEdit && true}>+ add Room</button>
@@ -204,8 +211,8 @@ function Rooms(){
         <div className="search_box">
             <input type="text" placeholder="Seach by room no, or rent" onChange={(e) => setSearchValue(e.target.value)}/>
         </div>
-        <select name="floorFilter" onChange={(e) => setFilterByFloor(e.target.value)} className={style.filter_floors}>
-            <option value="ALL" select>-- All Floors --</option>
+        <select name="floorFilter" defaultValue="ALL" onChange={(e) => setFilterByFloor(e.target.value)} className={style.filter_floors}>
+            <option value="ALL">-- All Floors --</option>
             <option value="1">floor 1</option>
             <option value="2">floor 2</option>
             <option value="3">floor 3</option>
@@ -288,7 +295,7 @@ function Rooms(){
                         <td>{room.status}</td>
                         <td>
                         <button className="edit_button" onClick={(e) => handleEditRoom(e,room.id)}>edit</button>
-                        <button className="delete_button" onClick={() => dispatch({type:"DELETE_ROOM",roomId:room.id})}>delete</button>
+                        <button className="delete_button" onClick={(e) => handleDelete(e,room.id)}>delete</button>
                         </td>
                     </tr>
                 })} 

@@ -117,6 +117,15 @@ function Students() {
         setIsEdit(true);
     }
 
+    const handleDelete = (e,id) => {
+        const isDelete = confirm("are you sure to delete?");
+        if(isDelete){
+            dispatch({ type: "DELETE_STUDENT", studentId:id})
+        }else{
+            return;
+        } 
+    }
+
     const [searchValue, setSearchValue] = useState("");
     const filterStudetns = students.filter((student) => {
         return (
@@ -132,7 +141,7 @@ function Students() {
         <div className="heading">
             <div>
 
-                <h2>Students</h2>
+                <h2>Student Management</h2>
                 <p>manage hostel students</p>
             </div>
             <button onClick={() => { setIsFormOpen(true) }} disabled={isEdit && true}>+ add student</button>
@@ -200,7 +209,7 @@ function Students() {
                             <td>{student.room}</td>
                             <td>
                                 <button className="edit_button" onClick={(e) => handleEditStudent(e, student.id)}>edit</button>
-                                <button className="delete_button" onClick={() => dispatch({ type: "DELETE_STUDENT", studentId: student.id })}>delete</button>
+                                <button className="delete_button" onClick={(e) => handleDelete(e,student.id)}>delete</button>
                             </td>
                         </tr>
                     })}

@@ -174,6 +174,15 @@ function Payments() {
         setIsEdit(true);
     }
 
+    const handleDelete = (e,id) => {
+        const isDelete = confirm("are you sure to delete?");
+        if(isDelete){
+            dispatch({ type: "DELETE_PAYMENT", paymetId:id });
+        }else{
+            return;
+        } 
+    }
+
     const [searchValue, setSearchValue] = useState("");
     const filterPaymets = paymets.filter((paymet) => {
         return (
@@ -187,7 +196,7 @@ function Payments() {
     return <section className="container">
         <div className="heading">
             <div>
-                <h2>Payments</h2>
+                <h2>Paymet Management</h2>
                 <p>manage hostel payments</p>
             </div>
             <button onClick={() => setIsFormOpen(true)} disabled={isEdit && true}>+ add payment</button>
@@ -275,7 +284,7 @@ function Payments() {
                             <td>{paymet.status}</td>
                             <td>
                                 <button className="edit_button" onClick={(e) => handleEditPaymet(e, paymet.id)}>edit</button>
-                                <button className="delete_button" onClick={() => dispatch({ type: "DELETE_PAYMENT", paymetId: paymet.id })}>delete</button>
+                                <button className="delete_button" onClick={(e) => handleDelete(e,paymet.id)}>delete</button>
                             </td>
                         </tr>
                     })}
