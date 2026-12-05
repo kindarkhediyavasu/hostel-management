@@ -4,6 +4,7 @@ import Sidebar from "./components/Sidebar";
 import { Outlet } from "react-router-dom";
 import StudentsContext from "./store/StudentsContext";
 import RoomContext from "./store/RoomContext";
+import PaymentContext from "./store/PaymentContext";
 
 function App(){
     return <div className="app_container">
@@ -16,7 +17,9 @@ function App(){
         <div className="main-layout">
             <StudentsContext>
                 <RoomContext>
+                    <PaymentContext>
                 <Outlet/>
+                </PaymentContext>
                 </RoomContext>
             </StudentsContext>
         </div>
