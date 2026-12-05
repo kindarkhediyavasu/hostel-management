@@ -191,8 +191,8 @@ function Rooms(){
     
 
 
-     return <section className={style.rooms_container}>
-        <div className={style.rooms_header}>
+     return <section className="container">
+        <div className="heading">
             <div>
                 <h2>Rooms</h2>
                 <p>manage hostel rooms</p>
@@ -200,8 +200,8 @@ function Rooms(){
             <button onClick={() => setIsFormOpen(true)} disabled={isEdit && true}>+ add Room</button>
         </div>
 
-    <div className={style.seach_fillter_wrapper}>
-        <div className={style.seach_box}>
+    <div className="search_box_wrapper">
+        <div className="search_box">
             <input type="text" placeholder="Seach by room no, or rent" onChange={(e) => setSearchValue(e.target.value)}/>
         </div>
         <select name="floorFilter" onChange={(e) => setFilterByFloor(e.target.value)} className={style.filter_floors}>
@@ -214,40 +214,40 @@ function Rooms(){
         </select>
 </div>
         {isFormOpen && 
-        <div className={style.room_form_container}>
-            <h3 className={style.room_form_heading}>{isEdit?"Edit Room":"Add New Room"}</h3>
-            <form action="" className={style.room_form} onSubmit={handleRoomFormSubmit}>
-                        <div className={style.room_form_box_wrapper}>
-                            <div className={style.room_form_inputbox}>
+        <div className="form_container">
+            <h3 className="form_heading">{isEdit?"Edit Room":"Add New Room"}</h3>
+            <form action="" className="form" onSubmit={handleRoomFormSubmit}>
+                        <div className="input_field_wrapper">
+                            <div className="input_field">
                                 <input type="text" name="roomNo" placeholder="Enter room number" value={roomNo} onChange={(e) => setRoomNo(e.target.value)}/>
                             </div>
                             <p ref={inputRoomNoErrorRef}></p>
                     </div>
-                    <div className={style.room_form_box_wrapper}>
-                        <div className={style.room_form_inputbox}>
+                    <div className="input_field_wrapper">
+                        <div className="input_field">
                             <input type="text" name="floor" placeholder="Enter floor" value={floor} onChange={(e) => setFloor(e.target.value)}/>
                         </div>
                         <p ref={inputFloorErrorRef}></p>
                     </div>
-                     <div className={style.room_form_box_wrapper}>
-                        <div className={style.room_form_inputbox}>
+                     <div className="input_field_wrapper">
+                        <div className="input_field">
                             <input type="capacity" name="capacity" placeholder="Enter student capaciy" value={capacity} onChange={(e) => setCapacity(e.target.value)} />
                         </div>
                         <p ref={inputCapacityErrorRef}></p>
                     </div>
-                     <div className={style.room_form_box_wrapper}>
-                        <div className={style.room_form_inputbox}>
+                     <div className="input_field_wrapper">
+                        <div className="input_field">
                             <input type="text" name="occupied" placeholder="Enter No.of occupied seats" value={occupied} onChange={(e) => setOccupied(e.target.value)}/>
                         </div>
                         <p ref={inputOccupiedErrorRef}></p>
                     </div>
-                    <div className={style.room_form_box_wrapper}>
-                        <div className={style.room_form_inputbox}>
+                    <div className="input_field_wrapper">
+                        <div className="input_field">
                             <input type="text" name="rent" placeholder="Enter rent" value={rent} onChange={(e) => setRent(e.target.value)}/>
                         </div>
                         <p ref={inputRentErrorRef}></p>
                     </div>
-                    <div className={style.room_form_box_wrapper}>
+                    <div className="input_field_wrapper">
                         <select onChange={(e) =>setStatus(e.target.value)} value={status}>
                             <option value="available">available</option>
                             <option value="occupied">occupied</option>
@@ -256,7 +256,7 @@ function Rooms(){
                         <p ref={inputStatusErrorRef}></p>
                     </div>
                     
-                    <div className={style.form_actions}>
+                    <div className="form_actions">
                              <button type="submit">save</button>
                              <button type="button" onClick={setDefalutSettings}>cancle</button>
                     </div>
@@ -264,8 +264,8 @@ function Rooms(){
             </form>
         </div> }
 
-        <div className={style.room_table_container}>
-            <table className={style.room_table}>
+        <div className="table_container">
+            <table className="table">
             <thead>
                 <tr>
                     <th>room no.</th>
@@ -287,8 +287,8 @@ function Rooms(){
                         <td>₹{room.rent}</td>
                         <td>{room.status}</td>
                         <td>
-                        <button className={style.room_edit_button} onClick={(e) => handleEditRoom(e,room.id)}>edit</button>
-                        <button className={style.room_delete_button} onClick={() => dispatch({type:"DELETE_ROOM",roomId:room.id})}>delete</button>
+                        <button className="edit_button" onClick={(e) => handleEditRoom(e,room.id)}>edit</button>
+                        <button className="delete_button" onClick={() => dispatch({type:"DELETE_ROOM",roomId:room.id})}>delete</button>
                         </td>
                     </tr>
                 })} 
