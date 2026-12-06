@@ -1,8 +1,9 @@
 import { useState, useContext, useRef } from "react";
 import { StudentsData } from "../store/StudentsContext";
+import {roomsData} from "../store/RoomContext";
 function Students() {
     const { students, dispatch } = useContext(StudentsData);
-
+    const {rooms} = useContext(roomsData);
     const [isFormOpen, setIsFormOpen] = useState(false);
 
     const [name, setName] = useState("");
@@ -174,9 +175,15 @@ function Students() {
                         <p ref={inputPhoneErrorRef}></p>
                     </div>
                     <div className="input_field_wrapper">
-                        <div className="input_field">
-                            <input type="text" name="student_room" placeholder="Enter student room number" value={room} onChange={(e) => setRoom(e.target.value)} />
-                        </div>
+                        <select onChange={(e) =>setRoom(e.target.value)} value={room}>
+                            <option value="">Select room number</option>
+                            {rooms.map((room)=>{
+                                if(room.capacity !== room.occupied ){
+                                    return <option value={room.roomNo}>{room.roomNo}</option>
+                                }
+                            }
+                        )}
+                        </select>
                         <p ref={inputRoomErrorRef}></p>
                     </div>
                     <div className="form_actions">
