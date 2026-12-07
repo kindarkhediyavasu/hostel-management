@@ -5,10 +5,9 @@ const room_obj = [
         id:101,
         roomNo:1001,
         floor:1,
-        capacity:5,
-        occupied:5,
+        capacity:1,
+        occupied:0,
         rent:5000,
-        status:"occupied"
     },
     {
         id:102,
@@ -17,7 +16,6 @@ const room_obj = [
         capacity:10,
         occupied:5,
         rent:7000,
-        status:"available"
     },
     {
         id:103,
@@ -26,7 +24,6 @@ const room_obj = [
         capacity:7,
         occupied:3,
         rent:5000,
-        status:"available"
     },
     {
         id:104,
@@ -35,7 +32,6 @@ const room_obj = [
         capacity:7,
         occupied:0,
         rent:5000,
-        status:"available"
     }
 ]
 

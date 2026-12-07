@@ -28,14 +28,12 @@ function Rooms(){
     const [capacity,setCapacity]  = useState("");
     const [occupied,setOccupied]  = useState("");
     const [rent,setRent] = useState("");
-    const [status,setStatus] = useState("available");
 
     const inputRoomNoErrorRef = useRef(null);
     const inputFloorErrorRef = useRef(null);
     const inputCapacityErrorRef = useRef(null);
     const inputOccupiedErrorRef = useRef(null);
     const inputRentErrorRef = useRef(null);
-    const inputStatusErrorRef = useRef(null);
     const setDefalutSettings = () => {
         setIsFormOpen(false);
         setRoomNo("");
@@ -43,7 +41,6 @@ function Rooms(){
         setCapacity("");
         setOccupied("");
         setRent("");
-        setStatus("available");
         setSearchValue("");
         setFilterByFloor("ALL");
         setIsEdit(false);
@@ -130,16 +127,7 @@ function Rooms(){
                  inputRentErrorRef.current.innerText =""; 
               }
               
-              // status field validation
-               if(!status){
-                inputStatusErrorRef.current.innerText ="this field must be required";
-                 isDone = false;
-              }else if(status !== "available" && status !== "occupied" && status !== "maintenance"){
-                inputStatusErrorRef.current.innerText ="please, select valid status"; 
-                isDone = false;
-              }else{
-                 inputStatusErrorRef.current.innerText =""; 
-              }
+             
             return isDone;
     }
 
@@ -158,7 +146,6 @@ function Rooms(){
             capacity:Number(capacity),
             occupied:Number(occupied),
             rent:Number(rent),
-            status:status
           }
           setRoomId("");
          dispatch({type:"EDIT_ROOM",payload:editRoom});
@@ -170,7 +157,6 @@ function Rooms(){
             capacity:Number(capacity),
             occupied:Number(occupied),
             rent:Number(rent),
-            status:status
           }
             dispatch({type:"ADD_NEW_ROOM",payload:newRoom});
         }
@@ -269,14 +255,6 @@ function Rooms(){
                         </div>
                         <p ref={inputRentErrorRef}></p>
                     </div>
-                    <div className="input_field_wrapper">
-                        <select onChange={(e) =>setStatus(e.target.value)} value={status}>
-                            <option value="available">available</option>
-                            <option value="occupied">occupied</option>
-                            <option value="maintenance">maintenance</option>
-                        </select>
-                        <p ref={inputStatusErrorRef}></p>
-                    </div>
                     
                     <div className="form_actions">
                              <button type="submit">save</button>
@@ -294,7 +272,7 @@ function Rooms(){
                     <th>floor</th>
                     <th>capacity</th>
                     <th>occupied</th>
-                    <th>rent</th>
+                    <th>rent per student</th>
                     <th>status</th>
                     <th>actions</th>
                 </tr>
@@ -307,7 +285,7 @@ function Rooms(){
                         <td>{room.capacity}</td>
                         <td>{room.occupied}/{room.capacity}</td>
                         <td>₹{room.rent}</td>
-                        <td>{room.status}</td>
+                        <td>{room.capacity === room.occupied ? "occuiped" : "available"}</td>
                         <td>
                         <button className="edit_button" onClick={(e) => handleEditRoom(e,room.id)}>edit</button>
                         <button className="delete_button" onClick={(e) => handleDelete(e,room.id)}>delete</button>
