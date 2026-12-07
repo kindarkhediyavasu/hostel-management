@@ -1,8 +1,23 @@
-import { useState,useContext, useRef } from "react";
+import { useState,useContext, useRef, useEffect } from "react";
 import style from "./Rooms.module.css";
 import { roomsData } from "../store/RoomContext";
+import { StudentsData } from "../store/StudentsContext";
 function Rooms(){
     const {rooms,dispatch} = useContext(roomsData);
+    const {students} = useContext(StudentsData);
+
+    useEffect(() =>{
+        const group = students.reduce((acc,student) => {
+        acc[student.room] = (acc[student.room] || 0) + 1;
+        return acc;
+    },{});
+
+    dispatch({type:"ADD_OCCUPIED_SEATS",payload:group});
+
+    },[]);
+    
+
+
    
     const [isFormOpen,setIsFormOpen] = useState(false);
     const [isEdit,setIsEdit] = useState(false);

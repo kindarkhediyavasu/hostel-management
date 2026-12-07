@@ -27,6 +27,15 @@ const room_obj = [
         occupied:3,
         rent:5000,
         status:"available"
+    },
+    {
+        id:104,
+        roomNo:1004,
+        floor:3,
+        capacity:7,
+        occupied:0,
+        rent:5000,
+        status:"available"
     }
 ]
 
@@ -41,6 +50,11 @@ function reducer(state,action){
         return  state.map((room) => {
             return room.id === action.payload.id ? action.payload : room;
         });
+    }else if(action.type === "ADD_OCCUPIED_SEATS"){
+        const new_room_obj = state.map((room) => {
+            return {...room,occupied:(action.payload[room.roomNo]||0)};
+        });
+      return new_room_obj;
     }
     // return state;
 }
