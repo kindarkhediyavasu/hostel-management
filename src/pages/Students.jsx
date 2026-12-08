@@ -11,11 +11,13 @@ function Students() {
     const [phone, setPhone] = useState("");
     const [room, setRoom] = useState("");
     const [studentId, setStudentId] = useState("");
+    const [joiningDate, setJoiningDate] = useState("");
 
     const inputNameErrorRef = useRef(null);
     const inputEmailErrorRef = useRef(null);
     const inputPhoneErrorRef = useRef(null);
     const inputRoomErrorRef = useRef(null);
+    const inputJoiningDateErrorRef = useRef(null);
 
     const setDefaultSettings = () => {
         setIsFormOpen(false);
@@ -25,6 +27,7 @@ function Students() {
         setEmail("");
         setPhone("");
         setRoom("");
+        setJoiningDate("");
     }
 
     const validateForm = () => {
@@ -74,6 +77,15 @@ function Students() {
             inputRoomErrorRef.current.innerText = "";
         }
 
+        // student joining date validation;
+        const joinDatePattern = /^\d{4}-\d{2}-\d{2}$/
+        if(!joiningDate){
+            inputJoiningDateErrorRef.current.innerText = "please, select the date";
+            isDone = false;
+        }else if(!joinDatePattern.test(joiningDate)){
+             inputJoiningDateErrorRef.current.innerText = "please, select valid date";
+            isDone = false;
+        }
         return isDone;
     }
 
@@ -89,7 +101,8 @@ function Students() {
                 name: name,
                 email: email,
                 phone: phone,
-                room: room
+                room: room,
+                joiningDate:joiningDate
             }
             dispatch({ type: "EDIT_STUDENT", payload: editStudent });
         } else {
@@ -98,7 +111,8 @@ function Students() {
                 name: name,
                 email: email,
                 phone: phone,
-                room: room
+                room: room,
+                joiningDate:joiningDate
             }
             dispatch({ type: "ADD_NEW_STUDENT", payload: newStudent });
         }
@@ -116,6 +130,7 @@ function Students() {
         setPhone(studentObj.phone);
         setRoom(studentObj.room);
         setIsEdit(true);
+        setJoiningDate(studentObj.joiningDate);
     }
 
     const handleDelete = (e,id) => {
@@ -186,6 +201,12 @@ function Students() {
                         </select>
                         <p ref={inputRoomErrorRef}></p>
                     </div>
+                     <div className="input_field_wrapper">
+                        <div className="input_field">
+                            <input type="date" name="student_joining_date" placeholder="Enter joining date" value={joiningDate} onChange={(e) => setJoiningDate(e.target.value)} />
+                        </div>
+                        <p ref={inputJoiningDateErrorRef}></p>
+                    </div>
                     <div className="form_actions">
                         <button type="submit">save</button>
                         <button type="button" onClick={setDefaultSettings}>cancle</button>
@@ -203,6 +224,7 @@ function Students() {
                         <th>email</th>
                         <th>phone</th>
                         <th>room</th>
+                        <th>joining date</th>
                         <th>action</th>
                     </tr>
                 </thead>
@@ -214,6 +236,7 @@ function Students() {
                             <td>{student.email}</td>
                             <td>{student.phone}</td>
                             <td>{student.room}</td>
+                            <td>{student.joiningDate}</td>
                             <td>
                                 <button className="edit_button" onClick={(e) => handleEditStudent(e, student.id)}>edit</button>
                                 <button className="delete_button" onClick={(e) => handleDelete(e,student.id)}>delete</button>

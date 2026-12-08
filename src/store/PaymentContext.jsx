@@ -3,8 +3,8 @@ export const PaymentsData = createContext();
 const payment_obj = [
     {
         id: 1,
-        studentName: "Rahul Sharma",
-        roomNumber: "101",
+        studentName: "ram raghuvanshi",
+        roomNumber:1001,
         amount: 5000,
         paymentDate: "2026-12-01",
         paymentMethod: "UPI",
@@ -12,8 +12,8 @@ const payment_obj = [
     },
     {
         id: 2,
-        studentName: "mohan Sharma",
-        roomNumber: "102",
+        studentName: "vasu kindarkhediya",
+        roomNumber:1002,
         amount: 5000,
         paymentDate: "2026-12-01",
         paymentMethod: "UPI",
@@ -21,8 +21,8 @@ const payment_obj = [
     },
     {
         id: 3,
-        studentName: "mehul pate",
-        roomNumber: "103",
+        studentName: "syami jainchary",
+        roomNumber:1003,
         amount: 5000,
         paymentDate: "2026-12-01",
         paymentMethod: "UPI",

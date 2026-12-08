@@ -6,21 +6,24 @@ const students_obj = [
         name:"ram raghuvanshi",
         email:"ram123@gmail.com",
         phone:97122316780,
-        room:1001
+        room:1001,
+        joiningDate:"2026-05-04",
     },
     {
         id:102,
         name:"vasu kindarkhediya",
         email:"kindarkhediyavasu2007@gmail.com",
         phone:6351637656,
-        room:1002
+        room:1002,
+         joiningDate:"2024-12-01",
     },
     {
         id:103,
         name:"syami jainchary",
         email:"syami123@gmail.com",
         phone:9767890890,
-        room:1003
+        room:1003,
+        joiningDate:"2025-10-27",
     }
 ]
 

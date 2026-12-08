@@ -296,6 +296,7 @@ function Rooms(){
             </tbody>
             </table>
         </div>  
+       
     </section>
 }
 export default Rooms;
