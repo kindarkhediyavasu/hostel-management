@@ -1,5 +1,4 @@
 import { useState,useContext, useRef, useEffect } from "react";
-import style from "./Rooms.module.css";
 import { roomsData } from "../store/RoomContext";
 import { StudentsData } from "../store/StudentsContext";
 function Rooms(){
@@ -212,12 +211,12 @@ function Rooms(){
         <div className="search_box">
             <input type="text" placeholder="Seach by room no, or rent" onChange={(e) => setSearchValue(e.target.value)}/>
         </div>
-        <select name="floorFilter" defaultValue="ALL" onChange={(e) => setFilterByFloor(e.target.value)} className={style.filter_floors}>
+        <select name="floorFilter" defaultValue="ALL" onChange={(e) => setFilterByFloor(e.target.value)} className="filter_selectBox" style={{width:"120px"}}>
             <option value="ALL">-- All Floors --</option>
             <option value="1">floor 1</option>
             <option value="2">floor 2</option>
             <option value="3">floor 3</option>
-            <option value="4">floor 4</option>
+            <option value="4">floor 4</option> 
             <option value="5">floor 5</option>
         </select>
 </div>

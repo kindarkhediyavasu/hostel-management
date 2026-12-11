@@ -7,7 +7,7 @@ const payment_obj = [
         roomNumber:1001,
         amount: 5000,
         paymentDate: "2026-12-01",
-        paymentMethod: "UPI",
+        paymentMode: "Online",
         status: "Paid",
     },
     {
@@ -16,7 +16,7 @@ const payment_obj = [
         roomNumber:1002,
         amount: 5000,
         paymentDate: "2026-12-01",
-        paymentMethod: "UPI",
+        paymentMode: "Cash",
         status: "Paid",
     },
     {
@@ -25,8 +25,8 @@ const payment_obj = [
         roomNumber:1003,
         amount: 5000,
         paymentDate: "2026-12-01",
-        paymentMethod: "UPI",
-        status: "Paid",
+        paymentMode: "Cash",
+        status: "Unpaid",
     },
 ]
 

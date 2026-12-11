@@ -79,6 +79,15 @@
   font-size: 14px;
   padding-left: 20px;
 }
+.filter_selectBox{
+    font-size:14px;
+    text-transform:capitalize;
+    background:transparent;
+    color:var(--text-primary);
+    border:none;
+    outline:none;
+    cursor: pointer;
+}
 
 /* style TABLE */
 .table_container {

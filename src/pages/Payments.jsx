@@ -1,7 +1,11 @@
 import { useState, useContext, useRef } from "react";
 import { PaymentsData } from "../store/PaymentContext";
+import {roomsData} from "../store/RoomContext";
+import { StudentsData } from "../store/StudentsContext";
 function Payments() {
     const { paymets, dispatch } = useContext(PaymentsData);
+     const {rooms} = useContext(roomsData);
+    const { students} = useContext(StudentsData);
 
     const [isFormOpen, setIsFormOpen] = useState(false);
     const [isEdit, setIsEdit] = useState(false);
@@ -11,14 +15,14 @@ function Payments() {
     const [studentName, setStudentName] = useState("");
     const [feesAmount, setFeesAmount] = useState("");
     const [paymentDate, setPaymentDate] = useState("");
-    const [paymentMethod, setPaymentMethod] = useState("");
+    const [paymentMode, setPaymentMode] = useState("");
     const [status, setStatus] = useState("");
 
     const inputRoomNoErrorRef = useRef(null);
-    const inputFloorErrorRef = useRef(null);
+    const inpuStudentNameErrorRef = useRef(null);
     const inputCapacityErrorRef = useRef(null);
-    const inputOccupiedErrorRef = useRef(null);
-    const inputRentErrorRef = useRef(null);
+    const inpuPaymentDateErrorRef = useRef(null);
+    const inputPaymetMethodErrorRef = useRef(null);
     const inputStatusErrorRef = useRef(null);
 
     const setDefalutSettings = () => {
@@ -27,113 +31,70 @@ function Payments() {
         setStudentName("");
         setFeesAmount("");
         setPaymentDate("");
-        setPaymentMethod("");
+        setPaymentMode("");
         setStatus("");
         setSearchValue("");
         setIsEdit(false);
+        setFilterByStatus("Filter");
     }
     const validateForm = () => {
         let isDone = true;
-        // rooNo field validation
-        const pattern = /^[0-9]+$/;
-        if (!roomNo) {
-            inputRoomNoErrorRef.current.innerText = "this field must be required";
-            isDone = false;
-        } else if (!pattern.test(roomNo)) {
-            inputRoomNoErrorRef.current.innerText = "this field can cantains only digits";
-            isDone = false;
-        } else if (Number(roomNo) <= 0) {
-            inputRoomNoErrorRef.current.innerText = "please, Enter valid room number";
-            isDone = false;
-        } else {
-            let isRoomNumberExist = false;
-            rooms.forEach((room) => {
-                if (Number(roomNo) === room.roomNo) {
-                    isRoomNumberExist = true;
-                    return;
-
-                }
-            });
-            if (isRoomNumberExist && !paymetId) {
-                inputRoomNoErrorRef.current.innerText = "this room number is already exist!";
-                isDone = false;
-            } else {
-                inputRoomNoErrorRef.current.innerText = "";
-            }
-        }
         // studentName field validation
+        const namePattern = /^[a-zA-Z\s]+$/
         if (!studentName) {
-            inputFloorErrorRef.current.innerText = "this field must be required";
+            inpuStudentNameErrorRef.current.innerText = "please, select student name !";
             isDone = false;
-        } else if (!pattern.test(studentName)) {
-            inputFloorErrorRef.current.innerText = "this field can cantains only digits";
-            isDone = false;
-        } else if (Number(studentName) <= 0 || Number(studentName) > 5) {
-            inputFloorErrorRef.current.innerText = "please, Enter valid studentName number!";
+        } else if (!namePattern.test(studentName)) {
+            inpuStudentNameErrorRef.current.innerText = "please, select valid student name !";
             isDone = false;
         } else {
-            inputFloorErrorRef.current.innerText = "";
+            inpuStudentNameErrorRef.current.innerText = "";
         }
-        // feesAmount field validation
-        if (!feesAmount) {
-            inputCapacityErrorRef.current.innerText = "this field must be required";
-            isDone = false;
-        } else if (!pattern.test(feesAmount)) {
-            inputCapacityErrorRef.current.innerText = "this field can cantains only digits";
-            isDone = false;
-        } else if (Number(feesAmount) <= 0 || Number(feesAmount) > 7) {
-            inputCapacityErrorRef.current.innerText = "please, Enter valid feesAmount!";
-            isDone = false;
-        } else {
-            inputCapacityErrorRef.current.innerText = "";
-        }
+
 
         //Occupied field validation
+        const datePattern = /^\d{4}-\d{2}-\d{2}$/;
         if (!paymentDate) {
-            inputOccupiedErrorRef.current.innerText = "this field must be required";
+            inpuPaymentDateErrorRef.current.innerText = "this field must be required !";
             isDone = false;
-        } else if (!pattern.test(paymentDate)) {
-            inputOccupiedErrorRef.current.innerText = "this field can cantains only digits";
-            isDone = false;
-        } else if (Number(paymentDate) > feesAmount) {
-            inputOccupiedErrorRef.current.innerText = "please, Enter valid paymentDate seats ";
+        } else if (!datePattern.test(paymentDate)) {
+            inpuPaymentDateErrorRef.current.innerText = "please, select valid date !";
             isDone = false;
         } else {
-            inputOccupiedErrorRef.current.innerText = "";
+            inpuPaymentDateErrorRef.current.innerText = "";
         }
-
-        //paymentMethod field validation
-        const rentPattern = /^[0-9]{4,5}$/
-        if (!paymentMethod) {
-            inputRentErrorRef.current.innerText = "this field must be required";
+        
+        //paymentMode field validation
+        if (!paymentMode) {
+            inputPaymetMethodErrorRef.current.innerText = "please, select paymet mode !";
             isDone = false;
-        } else if (!rentPattern.test(paymentMethod)) {
-            inputRentErrorRef.current.innerText = "please, Enter valid paymentMethod amount";
+        }else if (paymentMode !== "Online" && paymentMode !== "Cash") {
+            inputPaymetMethodErrorRef.current.innerText = "please, select valid paymet mode !";
             isDone = false;
         } else {
-            inputRentErrorRef.current.innerText = "";
+            inputPaymetMethodErrorRef.current.innerText = "";
         }
 
         // status field validation
         if (!status) {
-            inputStatusErrorRef.current.innerText = "this field must be required";
+            inputStatusErrorRef.current.innerText = "please, select paymet status !";
             isDone = false;
-        } else if (status !== "available" && status !== "paymentDate" && status !== "maintenance") {
-            inputStatusErrorRef.current.innerText = "please, select valid status";
+        } else if (status !== "Paid" && status !== "Unpaid") {
+            inputStatusErrorRef.current.innerText = "please, select valid paymet status !";
             isDone = false;
         } else {
             inputStatusErrorRef.current.innerText = "";
-        }
+        } 
         return isDone;
     }
 
     const handleFormSubmit = (e) => {
         e.preventDefault();
-        /* const isValidate = validateForm();
+        const isValidate = validateForm();
 
         if(!isValidate){
             return;
-        }*/
+        }
         if (isEdit) {
             const editPaymet = {
                 id: paymetId,
@@ -141,7 +102,7 @@ function Payments() {
                 roomNumber: roomNo,
                 amount: feesAmount,
                 paymentDate: paymentDate,
-                paymentMethod: paymentMethod,
+                paymentMode: paymentMode,
                 status: status,
             }
             setPaymentId("");
@@ -153,7 +114,7 @@ function Payments() {
                 roomNumber: roomNo,
                 amount: feesAmount,
                 paymentDate: paymentDate,
-                paymentMethod: paymentMethod,
+                paymentMode: paymentMode,
                 status: status,
             }
             dispatch({ type: "ADD_NEW_paymet", payload: newPaymet });
@@ -170,7 +131,8 @@ function Payments() {
         setStudentName(paymet_obj.studentName);
         setFeesAmount(paymet_obj.amount);
         setPaymentDate(paymet_obj.paymentDate);
-        setPaymentMethod(paymet_obj.paymentMethod);
+        setPaymentMode(paymet_obj.paymentMode);
+        setStatus(paymet_obj.status);
         setIsEdit(true);
     }
 
@@ -184,13 +146,27 @@ function Payments() {
     }
 
     const [searchValue, setSearchValue] = useState("");
-    const filterPaymets = paymets.filter((paymet) => {
+    let filterPaymets = paymets.filter((paymet) => {
         return (
-            paymet.studentName.toLowerCase().includes(searchValue.toLowerCase())
+            paymet.studentName.toLowerCase().includes(searchValue.toLowerCase())||
+            paymet.roomNumber.toString().includes(searchValue.toLowerCase())
         )
     });
+    const [filterByStatus,setFilterByStatus] = useState("Filter");
+    if(filterByStatus !== "Filter"){
+        filterPaymets = paymets.filter((paymet) => {
+            return paymet.status === filterByStatus;
+        })
+    }
 
-
+    const handleStudentSelect = (e) => {
+        const id = Number(e.target.value);
+        const student = students.find((stud) => stud.id === id);
+        const fees = rooms.find((room) => room.roomNo === student.room );
+        setStudentName(student.name);
+        setRoomNo(student.room);   
+        setFeesAmount(fees.rent);
+    }
 
 
     return <section className="container">
@@ -206,48 +182,64 @@ function Payments() {
             <div className="search_box">
                 <input type="text" placeholder="Seach by student name" onChange={(e) => setSearchValue(e.target.value)} />
             </div>
+            <select name="statusFilter" onChange={(e) => setFilterByStatus(e.target.value)} className="filter_selectBox" style={{width:"100px"}} >
+                        <option value="Filter">-- Filter --</option>
+                        <option value="Unpaid">Unpaid</option>
+                        <option value="Paid">Paid</option>
+                    </select>
         </div>
         {isFormOpen &&
             <div className="form_container">
                 <h3 className="form_heading">{isEdit ? "Edit Paymet" : "Add New Paymet"}</h3>
                 <form action="" className="form" onSubmit={handleFormSubmit}>
+
+                    <div className="input_field_wrapper">
+                       
+                       {isEdit ? 
+                        <div className="input_field">
+                        <input type="text" name="student_name" placeholder="student name" value={studentName} readOnly={true}/> 
+                        </div> : 
+                        <select onChange={handleStudentSelect}>
+                            <option value="">Select student name</option>
+                            {
+                                students.map((student)=><option key={student.id} value={student.id}>{student.name}</option>
+                            )};
+                        </select>
+                        }
+                        <p ref={inpuStudentNameErrorRef}></p>
+                    </div>
+
+                <div className="input_field_wrapper">
+                        <div className="input_field">
+                            <input type="text" name="room_no" placeholder="room number" value={roomNo} readOnly={true}/>
+                        </div>
+                    </div>
+                       
                     <div className="input_field_wrapper">
                         <div className="input_field">
-                            <input type="text" name="student_name" placeholder="Enter student name" value={studentName} onChange={(e) => setStudentName(e.target.value)} />
+                            <input type="text" name="amount" placeholder="fees amount" value={feesAmount} readOnly={true}/>
                         </div>
-                        <p ref={inputRoomNoErrorRef}></p>
                     </div>
-                    <div className="input_field_wrapper">
-                        <div className="input_field">
-                            <input type="text" name="room_no" placeholder="Enter room number" value={roomNo} onChange={(e) => setRoomNo(e.target.value)} />
-                        </div>
-                        <p ref={inputFloorErrorRef}></p>
-                    </div>
-                    <div className="input_field_wrapper">
-                        <div className="input_field">
-                            <input type="text" name="amount" placeholder="Enter fees amount" value={feesAmount} onChange={(e) => setFeesAmount(e.target.value)} />
-                        </div>
-                        <p ref={inputCapacityErrorRef}></p>
-                    </div>
+                 
                     <div className="input_field_wrapper">
                         <div className="input_field">
                             <input type="date" name="payment_date" placeholder="select payment date" value={paymentDate} onChange={(e) => setPaymentDate(e.target.value)} />
                         </div>
-                        <p ref={inputOccupiedErrorRef}></p>
+                        <p ref={inpuPaymentDateErrorRef}></p>
                     </div>
                     <div className="input_field_wrapper">
-                        <select onChange={(e) => setPaymentMethod(e.target.value)} value={paymentMethod}>
-                            <option>select payment method</option>
-                            <option value="online">online</option>
-                            <option value="case">case</option>
+                        <select onChange={(e) => setPaymentMode(e.target.value)} value={paymentMode}>
+                            <option>select payment mode</option>
+                            <option value="Online">Online</option>
+                            <option value="Cash">Cash</option>
                         </select>
-                        <p ref={inputStatusErrorRef}></p>
+                        <p ref={inputPaymetMethodErrorRef}></p>
                     </div>
                     <div className="input_field_wrapper">
                         <select onChange={(e) => setStatus(e.target.value)} value={status}>
-                            <option>select payment mode</option>
-                            <option value="paid">paid</option>
-                            <option value="unpaid">unpaid</option>
+                            <option>select payment status</option>
+                            <option value="Paid">Paid</option>
+                            <option value="Unpaid">Unpaid</option>
                         </select>
                         <p ref={inputStatusErrorRef}></p>
                     </div>
@@ -280,7 +272,7 @@ function Payments() {
                             <td>{paymet.roomNumber}</td>
                             <td>{paymet.amount}</td>
                             <td>{paymet.paymentDate}</td>
-                            <td>{paymet.paymentMethod}</td>
+                            <td>{paymet.paymentMode}</td>
                             <td>{paymet.status}</td>
                             <td>
                                 <button className="edit_button" onClick={(e) => handleEditPaymet(e, paymet.id)}>edit</button>
