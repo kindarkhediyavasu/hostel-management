@@ -179,7 +179,7 @@
 }
 
 .input_field input,
-.input_field_wrapper select {
+.input_field_wrapper select,.input_field textarea {
   width: 100%;
   background: transparent;
   border: none;

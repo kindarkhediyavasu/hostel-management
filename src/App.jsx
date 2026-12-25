@@ -5,6 +5,7 @@ import { Outlet } from "react-router-dom";
 import StudentsContext from "./store/StudentsContext";
 import RoomContext from "./store/RoomContext";
 import PaymentContext from "./store/PaymentContext";
+import ComplaintsContext from "./store/ComplaintContext";
 
 function App(){
     return <div className="app_container">
@@ -18,7 +19,9 @@ function App(){
             <StudentsContext>
                 <RoomContext>
                     <PaymentContext>
-                <Outlet/>
+                        <ComplaintsContext>
+                            <Outlet/>
+                        </ComplaintsContext>
                 </PaymentContext>
                 </RoomContext>
             </StudentsContext>

@@ -1,0 +1,13 @@
+.table select {
+  padding: 7px 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background: var(--card-bg);
+  color: var(--text-primary);
+  cursor: pointer;
+  outline: none;
+}
+
+.table select:focus {
+  border-color: var(--primary-color);
+} 
