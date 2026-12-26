@@ -13,7 +13,7 @@ function Rooms(){
 
     dispatch({type:"ADD_OCCUPIED_SEATS",payload:group});
 
-    },[]);
+    },[students]);
     
 
 
