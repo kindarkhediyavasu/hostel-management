@@ -26,9 +26,9 @@
 
   /* Border colors */
   --border-color: #e5e7eb;
-
+ --border-radius: 12px;
   /* Other 
-  --border-radius: 12px;
+ 
   --transition: 0.3s ease;*/
 }
 

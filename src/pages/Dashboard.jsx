@@ -4,6 +4,7 @@ import { StudentsData } from "../store/StudentsContext";
 import { roomsData } from "../store/RoomContext";
 import { PaymentsData } from "../store/PaymentContext";
 import { ComplaintsData } from "../store/ComplaintContext";
+import MonthlyRevenueChart from "../components/MonthlyRevenueChart";
 function Dashboard(){
     const {students} = useContext(StudentsData);
     const {rooms} = useContext(roomsData);
@@ -64,6 +65,15 @@ function Dashboard(){
                     <h2>{String(pendingComplaints).padStart(2,'0')}</h2>
                 </div>
         </section>
+               
+    <div className={style.Dashboard_charts}>
+        <div className={style.chart_card}>
+             <h3>Monthly Revenue Chart</h3>
+                <MonthlyRevenueChart/>
+        </div>
+        
+    </div>
+   
     </main>
 }
 export default Dashboard;
