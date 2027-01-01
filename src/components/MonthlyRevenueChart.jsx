@@ -4,7 +4,7 @@ import {PaymentsData} from '../store/PaymentContext';
 function MonthlyRevenueChart(){
     const {paymets} = useContext(PaymentsData);
     const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-    const currentYear = new Date().getFullYear();
+    const currentYear = 2026;
     const data = months.map((month,index) => {
         const selectMonth = `${currentYear}-${String(index+1).padStart(2,'0')}`;
         const revenue = paymets.reduce((total,paymet) => {
@@ -16,7 +16,6 @@ function MonthlyRevenueChart(){
         },0);
         return {month,revenue};
     });
-   console.log("d is ",data);
     return <ResponsiveContainer width="100%" height={300}>
             <BarChart data={data}>
                 

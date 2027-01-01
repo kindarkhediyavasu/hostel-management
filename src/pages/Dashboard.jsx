@@ -5,6 +5,7 @@ import { roomsData } from "../store/RoomContext";
 import { PaymentsData } from "../store/PaymentContext";
 import { ComplaintsData } from "../store/ComplaintContext";
 import MonthlyRevenueChart from "../components/MonthlyRevenueChart";
+import RoomOccupancyChart from "../components/RoomOccupancyChart";
 function Dashboard(){
     const {students} = useContext(StudentsData);
     const {rooms} = useContext(roomsData);
@@ -71,7 +72,10 @@ function Dashboard(){
              <h3>Monthly Revenue Chart</h3>
                 <MonthlyRevenueChart/>
         </div>
-        
+        <div className={style.chart_card}>
+             <h3>Room Occupancy Chart</h3>
+                <RoomOccupancyChart/>
+        </div>
     </div>
    
     </main>
